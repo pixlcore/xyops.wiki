@@ -2,7 +2,8 @@
 
 This guide shows you how to use xyOps to setup an automatic remote file processor.  Meaning, a system that monitors remote servers for files, and automatically picks up and processes the files.  It includes two methods for accomplishing this, and explains the tradeoffs.
 
-*These features require xyOps v1.0.10 or newer.*
+> [!IMPORTANT]
+> These features require xyOps v1.0.10 or newer.
 
 ## Method 1: Monitors and Alerts
 
@@ -145,7 +146,8 @@ The next thing we need to wire up is a [Decision Controller](https://docs.xyops.
 
 An important thing to note here is that the multiplex controller will spawn *multiple* collection jobs, and **each one** will run the decision controller upon success.  So everything from this point onward happens in parallel, once for each server in your target group(s).
 
-> **Side-Note:** If we wanted to run something after **all** the multiplex jobs complete, we would use the special [On Continue](https://docs.xyops.io/actions/action-conditions) condition instead.  But in our case we want to run things after **every** multiplexed job.
+> [!TIP]
+> If we wanted to run something after **all** the multiplex jobs complete, we would use the special [On Continue](https://docs.xyops.io/actions/action-conditions) condition instead.  But in our case we want to run things after **every** multiplexed job.
 
 For the decision expression, all we need to do is check if the previous job had any output files:
 
