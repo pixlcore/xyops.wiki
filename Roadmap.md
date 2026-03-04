@@ -47,8 +47,8 @@ Released February 15, 2026.
 	- Built-in request/response workbench for authenticated API calls.
 	- Pre-populate requests from edit dialogs and admin tools.
 	- Include API examples and direct links into endpoint docs.
-- **Migrate to jQuery v4 Slim**
-	- Reduce initial bandwidth footprint on app load.
+- **Support multiple tables in job output**
+	- See [Issue #179](https://github.com/pixlcore/xyops/issues/179).
 
 ## v1.3
 
