@@ -52,6 +52,9 @@ Released February 15, 2026.
 
 ## v1.3
 
+- **Localization Project**
+	- Make sure all app strings are in localizable JSON files.
+	- Start the localization project.
 - **Workflow job waterfall timeline**
 	- Add a graphical timeline to workflow job details using sub-job `completed` and `elapsed` data.
 	- Improve bottleneck analysis for fan-out/fan-in workflows.
