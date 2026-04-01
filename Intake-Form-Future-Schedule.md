@@ -98,7 +98,7 @@ echo "Ticket Ref: $ticket_ref"
 echo '{ "xy":1, "code":0, "description":"Offboard completed successfully." }'
 ```
 
-Now add Plugin parameter that match the variables we need for the offboarding:
+Now add Plugin parameters that match the variables we need for the offboarding:
 
 - `target_username`: The username of the target user to offboard.
 - `future_date_time`: The date/time that the event should occur.
@@ -184,7 +184,11 @@ const create_event = {
 	"targets": ["main"],
 	"algo": "random",
 	"params": {
-		target_username: job.params.target_username
+		target_username: job.params.target_username,
+		future_date_time: job.params.future_date_time,
+		manager_name: job.params.manager_name,
+		manager_email: job.params.manager_email,
+		ticket_ref: job.params.ticket_ref
 	},
 	"triggers": [
 		{
@@ -223,6 +227,8 @@ process.stdout.write( JSON.stringify({
 	description: "Offboard event scheduled successfully."
 }) + "\n" );
 ```
+
+**Important:** Make sure you replace `YOUR_PLUGIN_ID_HERE` with the Plugin ID of the Offboard Plugin we created above!
 
 ### What This Script Does
 
