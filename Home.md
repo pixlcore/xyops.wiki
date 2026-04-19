@@ -3,3 +3,8 @@ Welcome to the xyOps wiki!
 ### Contents
 
 - [Roadmap](Roadmap): See all the upcoming features in future releases!
+
+### Recipes
+
+- [Remote File Processor](Remote-File-Processor): How to use xyOps to setup an automatic remote file processor.
+- [Intake Form Future Schedule](Intake-Form-Future-Schedule): How to let a non-technical manager submit a request today that will run later on a specific date and time.
