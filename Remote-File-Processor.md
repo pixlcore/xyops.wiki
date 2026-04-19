@@ -97,7 +97,7 @@ It is recommended that you remove the [Max Concurrent Jobs](https://docs.xyops.i
 
 ### Concurrency
 
-For handling concurrency, the recommendation is to "chain" the file collection job into another one, which then performs the actual processing.  The reason is that you want the file "pickup" job to be quick and parallel, so it run on all your servers and also clear the alert (to get ready for new files).
+For handling concurrency, the recommendation is to "chain" the file collection job into another one, which then performs the actual processing.  The reason is that you want the file "pickup" job to be quick and parallel, so it can complete quickly and clear the alert (to get ready for new files).
 
 You can easily have the pickup job launch another one by attaching a [Run Event](https://docs.xyops.io/actions/run-event) action with the "On Success" condition.  The files will be passed along automatically, and the new job will receive them as inputs.  The new job can have [Max Concurrent Jobs](https://docs.xyops.io/limits/max-concurrent-jobs) and/or [Max Queue](https://docs.xyops.io/limits/max-queue-limit) limits to control concurrency and queuing.
 
