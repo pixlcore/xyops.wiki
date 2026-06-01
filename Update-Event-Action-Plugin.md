@@ -153,6 +153,8 @@ If both tests work, the plugin is ready to use in real actions.
 
 You can now add this Action Plugin anywhere xyOps supports actions, including events, workflows, alerts, categories, and channels.
 
+![Configure action plugin inside event.](https://pixlcore.com/software/xywiki/update-event-final-action.png)
+
 For a watcher-style workflow, one common pattern looks like this:
 
 1. On the job that starts the long-running process, add an action:
