@@ -10,3 +10,4 @@ Welcome to the xyOps wiki!
 - [Intake Form Future Schedule](Intake-Form-Future-Schedule): How to let a non-technical manager submit a request today that will run later on a specific date and time.
 - [Retarget Events](Retarget-Events): How to dynamically retarget events at different groups / servers at run time.
 - [Update Event Action Plugin](Update-Event-Action-Plugin): How to dynamically update events using a custom action plugin.
+- [Trigger Category Max](Trigger-Category-Max): How to use a Trigger Plugin to enforce a total-concurrent-jobs-per-category limit.
