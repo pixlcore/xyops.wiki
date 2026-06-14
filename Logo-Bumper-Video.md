@@ -386,6 +386,10 @@ This workflow works well because each tool handles one focused part of the media
 
 The key idea is to let the AI models do what they are best at, then use deterministic FFmpeg transforms to shape the result into a polished bumper. Generate destruction, reverse it into assembly, fade away any imperfect starting artifacts, tighten the timing, add a short sound effect cue, and hold on the clean logo at the end.
 
+Want to see one more fun example?
+
+[![Logo Bumper Video](https://pixlcore.com/software/xywiki/logotype-1280-720.png)](https://pixlcore.com/software/xywiki/final06-a-good.mp4)
+
 [marketplace-image]: https://marketplace.xyops.io/#Marketplace?id=pixlcore%2Fxyplug-image
 [marketplace-replicate]: https://marketplace.xyops.io/#Marketplace?id=pixlcore%2Fxyplug-replicate
 [marketplace-eleven]: https://marketplace.xyops.io/#Marketplace?id=pixlcore%2Fxyplug-eleven
