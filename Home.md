@@ -12,3 +12,7 @@ Welcome to the xyOps wiki!
 - [Update Event Action Plugin](Update-Event-Action-Plugin): How to dynamically update events using a custom action plugin.
 - [Trigger Category Max](Trigger-Category-Max): How to use a Trigger Plugin to enforce a total-concurrent-jobs-per-category limit.
 - [Logo Bumper Video](Logo-Bumper-Video): How to build a xyOps workflow that turns a flat logo image into a short animated video bumper.
+
+### Misc
+
+- [Low Bandwidth Networks](Low-Bandwidth-Networks): How to configure xyOps and xySat for slow public internet links.
