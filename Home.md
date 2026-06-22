@@ -15,4 +15,5 @@ Welcome to the xyOps wiki!
 
 ### Misc
 
+- [Accessibility Options](Accessibility): Describes all the accessibility features in xyOps.
 - [Low Bandwidth Networks](Low-Bandwidth-Networks): How to configure xyOps and xySat for slow public internet links.
