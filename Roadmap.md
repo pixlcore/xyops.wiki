@@ -1,6 +1,6 @@
 # xyOps Product Roadmap
 
-_Last updated: February 21, 2026_
+_Last updated: June 27, 2026_
 
 This roadmap is focused on major product capabilities.  See [GitHub Issues](https://github.com/pixlcore/xyops/issues) for individual feature requests.
 
@@ -17,13 +17,13 @@ Released February 15, 2026.
 - **Full remote CLI for xyOps**
 	- API-driven CLI for remote operations (e.g. `xy events list`, `xy events run e12345`, `xy events run e12345 --follow`).
 	- Secure auth model using scoped API keys and session profiles.
-- **Create Web Hook From Template**
+- ✅ **Create Web Hook From Template** (Released in [v1.0.53](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1053))
 	- One-click templates for Slack, Discord, Pushover, ntfy, and generic bearer-token APIs.
 	- Guided setup with required headers/body defaults and secret placeholders.
 - **Remote filesystem sync with Git integration**
 	- Sync xyOps entities to and from filesystem formats suitable for Git workflows.
 	- Add safe push/pull modes plus optional entity locking to reduce configuration drift.
-- **Optional version checking and update notifications**
+- ✅ **Optional version checking and update notifications** (Released in [v1.0.61](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1061) and [Auto Upgrade](https://marketplace.xyops.io/#Marketplace?id=pixlcore%2Fxyplug-upgrade) marketplace plugin)
 	- Display out-of-date conductor and satellite versions in product UI.
 	- Optional daily notification digest for available updates.
 	- Opt-in only!
@@ -36,11 +36,11 @@ Released February 15, 2026.
 - **Advanced monitoring and alerting math**
 	- Support rolling averages and percentile-based triggers (including P95/P99).
 	- Add reusable monitor functions for expressions (e.g. `avg60()` and `p99()`).
-- **Docker container monitoring and management**
+- ✅ **Docker container monitoring and management** (Released in [v1.0.49](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1049))
 	- Detect Docker hosts in the Server view.
 	- Display running containers with CPU and memory metrics.
 	- Provide operational controls such as restart from within xyOps.
-- **Workflow test replay with node freeze**
+- ✅ **Workflow test replay with node freeze** (Released in [v1.0.74](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1074))
 	- Allow pinning a workflow node to replay prior output data/files during test runs.
 	- Support complex controller cases like multiplex/repeat with deterministic replay behavior.
 - **API Tool in the xyOps UI**
@@ -85,6 +85,8 @@ Released February 15, 2026.
 - **Configurable Sidebar and Tables**
 	- Allow fully configurable sidebar (hide sections, reorder sections).
 	- Allow customizable table columns on all major table views.
+- **Nested Categories**
+	- Allow categories to nest, and inherit actions and limits from parent categories.
 
 ## v3
 
