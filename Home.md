@@ -11,6 +11,7 @@ Welcome to the xyOps wiki!
 - [Retarget Events](Retarget-Events): How to dynamically retarget events at different groups / servers at run time.
 - [Update Event Action Plugin](Update-Event-Action-Plugin): How to dynamically update events using a custom action plugin.
 - [Trigger Category Max](Trigger-Category-Max): How to use a Trigger Plugin to enforce a total-concurrent-jobs-per-category limit.
+- [Custom Calendar Triggers](Custom-Calendar-Triggers): How to use a Trigger Plugin to run events only on business days or outside calendar blackout dates.
 - [Logo Bumper Video](Logo-Bumper-Video): How to build a xyOps workflow that turns a flat logo image into a short animated video bumper.
 
 ### Misc
