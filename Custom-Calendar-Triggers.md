@@ -50,9 +50,9 @@ Use these basic settings:
 
 | Field | Value |
 |-------|-------|
-| Plugin Title | `Holiday Calendar` |
-| Plugin Enabled | Checked |
-| Type | `Trigger Plugin` |
+| Plugin Title | Holiday Calendar |
+| Plugin Enabled | ✅ Checked |
+| Type | Trigger Plugin |
 | Executable | `node` |
 
 Pick any icon you like, such as `calendar-x`, `calendar-alert`, or `calendar-clock`.
@@ -65,11 +65,11 @@ The plugin needs one parameter to hold the plain-text calendar.  Add a parameter
 
 | Field | Value |
 |-------|-------|
-| Param ID | `calendar` |
-| Label | Holiday Calendar |
-| Control Type | Text Area (`textarea`) |
+| Param ID | `dates` |
+| Label | Holiday Dates |
+| Control Type | Text Box |
 | Default Value | Paste your calendar dates, or leave blank |
-| Required | Checked |
+| Required | ✅ Checked |
 
 Use this format in the default value, or paste it later on the event trigger:
 
@@ -110,7 +110,7 @@ async function main() {
 	
 	data.items.forEach( function(item) {
 		// Each item may have a different calendar parameter value.
-		const holidays = parseCalendar( item.params && item.params.calendar );
+		const holidays = parseCalendar( item.params && item.params.dates );
 		
 		// dargs are already parsed in the event timezone.
 		const today = [
@@ -154,14 +154,9 @@ Use these settings:
 
 | Field | Value |
 |-------|-------|
-| Plugin | `Holiday Calendar` |
-| Timezone | Choose the business calendar timezone |
+| Plugin | Holiday Calendar |
 | Holiday Calendar | Paste the blocked dates for this event |
-| Enabled | Checked |
-
-The timezone matters because xyOps builds `item.dargs` in the trigger timezone.  If your calendar uses local business dates, choose that local business timezone here.
-
-The calendar text is passed to the plugin as `item.params.calendar`.  Because xyOps passes parameters inside each pending launch item, different events can use the same Trigger Plugin with different calendars.
+| Enabled | ✅ Checked |
 
 Save the event or workflow.
 
