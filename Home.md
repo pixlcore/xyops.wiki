@@ -11,6 +11,7 @@ Here are some extra recipes that didn't fit into our [main recipe book](https://
 - [Remote File Processor](Remote-File-Processor): How to use xyOps to setup an automatic remote file processor.
 - [Intake Form Future Schedule](Intake-Form-Future-Schedule): How to let a non-technical manager submit a request today that will run later on a specific date and time.
 - [Retarget Events](Retarget-Events): How to dynamically retarget events at different groups / servers at run time.
+- [Multiplex Sub-Workflows](Multiplex-Sub-Workflows): How to run an entire sub-workflow once per server using the Multiplex Controller.
 - [Update Event Action Plugin](Update-Event-Action-Plugin): How to dynamically update events using a custom action plugin.
 - [Trigger Category Max](Trigger-Category-Max): How to use a Trigger Plugin to enforce a total-concurrent-jobs-per-category limit.
 - [Custom Calendar Triggers](Custom-Calendar-Triggers): How to use a Trigger Plugin to run events only on business days or outside calendar blackout dates.
