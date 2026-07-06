@@ -87,3 +87,5 @@ So the outer workflow controls the fan-out, while the inner workflow stays reusa
 - The inner workflow's own Event and Job node targets are replaced at runtime for each multiplexed copy.
 - The Multiplex Controller still honors normal server filtering, including enabled state, server alerts, and target expressions.
 - Use limits on the controlled Event node if you want to throttle how many inner workflow copies run at once.
+
+Special thanks to @freedbygrace for this feature request!
