@@ -17,6 +17,7 @@ Here are some extra recipes that didn't fit into our [main recipe book](https://
 - [Custom Calendar Triggers](Custom-Calendar-Triggers): How to use a Trigger Plugin to run events only on business days or outside calendar blackout dates.
 - [Logo Bumper Video](Logo-Bumper-Video): How to build a xyOps workflow that turns a flat logo image into a short animated video bumper.
 - [SFTP Customer Example](SFTP-Customer-Example): How to build a SFTP customer intake form, and a workflow to process SFTP files from each customer.
+- [Global Daily Blackout](Global-Daily-Blackout): How to prevent jobs from launching during a scheduled daily maintenance window.
 
 ### Misc
 
