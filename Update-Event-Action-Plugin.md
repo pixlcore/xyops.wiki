@@ -1,7 +1,7 @@
 # Update Any Event with an Action Plugin
 
 > [!IMPORTANT]
-> This feature requires xyOps v1.0.62 or newer.
+> This feature requires xyOps v1.0.68 or newer.
 
 xyOps already includes a built-in action for disabling the current event, but sometimes you need something a little more flexible.  For example, you might have one job start a long-running process, enable a "watcher" event that checks progress every few minutes, and then have the watcher disable itself when the process is finished.
 
@@ -76,13 +76,11 @@ Next, create the Action Plugin itself.
 
 ```sh
 set -e
-curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $XYOPS_API_KEY" -d "{\"id\":\"$event_id\",\"enabled\":$event_enabled}" "http://localhost:5522/api/app/update_event/v1" >/dev/null
+curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $XYOPS_API_KEY" -d "{\"id\":\"$event_id\",\"enabled\":$event_enabled}" "${XYOPS_BASE_URL}/api/app/update_event/v1" >/dev/null
 echo '{"xy":1,"code":0,"description":"Event updated successfully."}'
 ```
 
-That is the whole plugin.  xyOps passes the plugin parameters as environment variables named after their Param IDs, so the shell script receives `event_id` and `event_enabled` automatically.  The assigned Secret Vault provides `XYOPS_API_KEY`.
-
-If your xyOps primary conductor is not reachable at `http://localhost:5522`, change the `API_URL` constant near the top of the script.
+That is the whole plugin.  xyOps passes the plugin parameters as environment variables named after their Param IDs, so the shell script receives `event_id` and `event_enabled` automatically.  The assigned Secret Vault provides `XYOPS_API_KEY`.  xyOps also provides `XYOPS_BASE_URL`, which contains the correct local URL for reaching the primary conductor API.
 
 ## Step 4: Add Plugin Parameters
 
@@ -190,13 +188,13 @@ Also check any category or target restrictions that may apply to the API Key via
 
 ### Connection refused
 
-The plugin could not reach the API URL.  Check the `API_URL` constant in the script:
+The plugin could not reach the local xyOps API.  Make sure you are running xyOps v1.0.68 or newer, and confirm that `XYOPS_BASE_URL` is available to the plugin:
 
-```js
-const API_URL = "http://localhost:5522/api/app/update_event/v1";
+```sh
+echo "$XYOPS_BASE_URL"
 ```
 
-If your primary conductor listens on a different host, port, or protocol, update that value.
+xyOps sets this automatically using the primary conductor's local protocol and port, so you should not need to hard-code or customize the URL in the script.
 
 ### The wrong event changed
 
@@ -209,6 +207,7 @@ Action Plugins run on the primary conductor server.  xyOps passes plugin paramet
 - `event_id`, selected from xyOps itself using a System Menu.
 - `event_enabled`, selected from a simple two-item menu.
 - `XYOPS_API_KEY`, injected from the Secret Vault.
+- `XYOPS_BASE_URL`, injected by xyOps with the local primary conductor URL.
 
 The plugin then calls:
 
