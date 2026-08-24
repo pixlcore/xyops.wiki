@@ -61,6 +61,23 @@ This shortcut appears anywhere xyOps renders the live job state, including Job D
 
 You can also hold <kbd>Alt</kbd> while clicking the delay label to accept the confirmation immediately.
 
+## Add Job Tags by Title from a Running Job
+
+Normally, tags in a Plugin's STDOUT push message are specified using their internal IDs.  When your running job needs to choose tags dynamically, you can specify each tag by its title instead:
+
+```js
+process.stdout.write(JSON.stringify({
+	xy: 1,
+	push: {
+		tags: ['Needs Triage', 'Severity 1']
+	}
+}) + '\n');
+```
+
+When the job completes, xyOps looks for tag definitions with those exact titles and replaces the titles with their internal IDs.  This also means tag-based completion actions see the normalized IDs.
+
+Title matching is exact and case-sensitive.  If xyOps cannot find a matching tag ID or title, it ignores that value and adds a warning to the job's activity log.  Continue to use tag IDs for tags configured through the xyOps UI and for tag actions.
+
 ## Send a Custom Email from a Running Job
 
 A Plugin can add an email action to its own running job by printing a [push message](https://docs.xyops.io/#Docs/plugins/job-actions) to STDOUT.  The action can wait for a result condition such as `success`, `error`, or `complete`, so the Plugin can decide at runtime whether an email should be added and what it should contain.
