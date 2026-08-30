@@ -4,6 +4,7 @@ Welcome to the xyOps wiki!
 
 - [Roadmap](Roadmap): See all the upcoming features in future releases!
 - [Hidden Features](Hidden-Features): Discover shortcuts and quality-of-life features that are easy to miss.
+- [Job Rate Limits](Rate-Limits): Learn how fixed-window rate limits interact with concurrency, queues, workflows, shared capacity keys, and conductor recovery.
 
 ### Extra Recipes
 
