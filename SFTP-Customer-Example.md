@@ -178,7 +178,7 @@ This event performs a read-modify-write operation.  If two copies run at exactly
 
 Add these event limits to serialize submissions:
 
-- **[Max Concurrent Jobs](https://docs.xyops.io/#Docs/limits/max-concurrent-jobs):** `1`
+- **[Max Jobs Limit](https://docs.xyops.io/#Docs/limits/max-jobs-limit):** `1`
 - **[Max Queue Limit](https://docs.xyops.io/#Docs/limits/max-queue-limit):** Choose a reasonable number for your intake traffic, such as `25`.
 
 This allows only one **Add New Customer** job to update the bucket at a time while later submissions wait in the queue.
@@ -315,7 +315,7 @@ Connect the Split Controller directly to this node:
 Manual Run -> Split Controller -> Download Customer File
 ```
 
-Make sure you add a [Max Concurrent Jobs](https://docs.xyops.io/#Docs/limits/max-concurrent-jobs) and a [Max Queue Limit](https://docs.xyops.io/#Docs/limits/max-queue-limit) to this node, to control the parallelization and queuing.
+Make sure you add a [Max Jobs Limit](https://docs.xyops.io/#Docs/limits/max-jobs-limit) and a [Max Queue Limit](https://docs.xyops.io/#Docs/limits/max-queue-limit) to this node, to control the parallelization and queuing.
 
 ## Step 13: Add The File Processing Job
 

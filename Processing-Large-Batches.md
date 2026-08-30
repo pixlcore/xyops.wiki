@@ -11,13 +11,13 @@ As a general rule, a single workflow job should contain no more than about **1,0
 This pattern lets you process hundreds of thousands of items while keeping every individual workflow job within the recommended 1,000 sub-job limit.
 
 > [!IMPORTANT]
-> The queue limits are an essential part of this design.  A Max Concurrent Jobs limit without enough queue capacity will cause excess jobs to abort instead of waiting for their turn.
+> The queue limits are an essential part of this design.  A Max Jobs Limit without enough queue capacity will cause excess jobs to abort instead of waiting for their turn.
 
 ## How The Pattern Works
 
 For a list containing 100,000 items, and processing 5 items in parallel, the data flows through the system like this:
 
-| Level | Split Batch Size | Jobs Created Per Workflow | Max Concurrent Jobs | Max Queue Size |
+| Level | Split Batch Size | Jobs Created Per Workflow | Max Jobs Limit | Max Queue Size |
 |-------|------------------|---------------------------|---------------------|----------------|
 | Outer workflow | 1,000 | 100 inner workflow jobs | 1 | 1,000 |
 | Inner workflow | 1 | 1,000 item jobs | 5 | 1,000 |
@@ -43,7 +43,7 @@ The inner workflow needs these nodes:
 1. An enabled Manual Trigger, which serves as the entry point when another workflow launches it.
 2. A Split Controller that reads `data.items` and uses a Batch Size of `1`.
 3. An Event or Job node that processes one item.
-4. Max Concurrent Jobs and Max Queue Size limit nodes attached to the processing node.
+4. Max Jobs Limit and Max Queue Size nodes attached to the processing node.
 
 Here is the completed inner workflow:
 
@@ -51,7 +51,7 @@ Here is the completed inner workflow:
 
 In this example, the **Process Single Item** node has these limits:
 
-- **Max Concurrent Jobs:** `5`
+- **Max Jobs Limit:** `5`
 - **Max Queue Size:** `1,000`
 
 Change the concurrent jobs value to match the capacity of your servers and the service being called.  For example, use `1` for strictly serial processing, or a larger value when the work can safely run in parallel.
@@ -87,7 +87,7 @@ Add these nodes:
 1. An enabled Manual Trigger for the API request.
 2. A Split Controller that reads `data.items` and uses a Batch Size of `1,000`.
 3. An Event node that references the inner workflow.
-4. Max Concurrent Jobs and Max Queue Size limit nodes attached to the inner workflow Event node.
+4. Max Jobs Limit and Max Queue Size nodes attached to the inner workflow Event node.
 
 Here is the completed outer workflow:
 
@@ -95,7 +95,7 @@ Here is the completed outer workflow:
 
 In this example, the **Process Batch** Event node points to the inner workflow and has these limits:
 
-- **Max Concurrent Jobs:** `1`
+- **Max Jobs Limit:** `1`
 - **Max Queue Size:** `1,000`
 
 The concurrency limit ensures that only one batch is expanded by an inner workflow at a time.  This keeps the item-level queue bounded and makes the final processing concurrency easy to predict.
@@ -189,7 +189,7 @@ For 100,000 items with a batch size of 1,000:
 outer jobs = ceiling(100,000 / 1,000) = 100
 ```
 
-With Max Concurrent Jobs set to `1`, at most 99 of these jobs will be waiting while one is active.  The example queue size of `1,000` provides plenty of room for the entire set.
+With Max Jobs Limit set to `1`, at most 99 of these jobs will be waiting while one is active.  The example queue size of `1,000` provides plenty of room for the entire set.
 
 ### Inner Workflow
 
@@ -198,13 +198,13 @@ With an outer batch size of 1,000 and an inner batch size of `1`, each inner wor
 If you increase the outer batch size above 1,000, the inner workflow will create more than 1,000 sub-jobs.  This defeats the purpose of the two-stage design, so keep the batch size at or below the recommended per-workflow limit.
 
 > [!NOTE]
-> A non-zero Max Queue Size requires a Max Concurrent Jobs limit on the same event or workflow node.
+> A non-zero Max Queue Size requires a Max Jobs Limit on the same event or workflow node.
 
 ## Troubleshooting
 
 ### Jobs Abort Instead Of Waiting
 
-Confirm that both Max Concurrent Jobs and Max Queue Size are enabled on the destination node.  Also verify that the queue is large enough for the number of jobs created by the Split Controller.
+Confirm that both Max Jobs Limit and Max Queue Size are enabled on the destination node.  Also verify that the queue is large enough for the number of jobs created by the Split Controller.
 
 ### The Inner Workflow Will Not Start
 
@@ -216,13 +216,13 @@ Confirm that the API payload uses `input.data.items` and that both Split Control
 
 ### More Items Run Concurrently Than Expected
 
-Attach the Max Concurrent Jobs limit to the node being controlled by the Split Controller.  Limits attached elsewhere do not automatically apply to a sub-workflow's internal jobs.
+Attach the Max Jobs Limit to the node being controlled by the Split Controller.  Limits attached elsewhere do not automatically apply to a sub-workflow's internal jobs.
 
 ## Related Documentation
 
 - [Workflows](https://docs.xyops.io/#Docs/workflows)
 - [Split Controller](https://docs.xyops.io/#Docs/workflows/split-controller)
 - [Sub-Workflows](https://docs.xyops.io/#Docs/workflows/sub-workflows)
-- [Max Concurrent Jobs](https://docs.xyops.io/#Docs/limits/max-concurrent-jobs)
+- [Max Jobs Limit](https://docs.xyops.io/#Docs/limits/max-jobs-limit)
 - [Max Queue Limit](https://docs.xyops.io/#Docs/limits/max-queue-limit)
 - [Run Event API](https://docs.xyops.io/#Docs/api/run_event)

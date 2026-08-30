@@ -93,13 +93,13 @@ echo '{ "xy":1, "files":[{ "path": "/opt/pickup/*", "delete": true }] }'
 
 We're telling xyOps to attach *all* the files in the pickup directory to the job, and delete them upon completion.  The `/opt/pickup/*` is a [glob](https://en.wikipedia.org/wiki/Glob_%28programming%29), which xyOps detects and expands to individual files at runtime.  See [Output Files](https://docs.xyops.io/plugins/output-files) for more details on this.
 
-It is recommended that you remove the [Max Concurrent Jobs](https://docs.xyops.io/limits/max-concurrent-jobs) limit from your event (or set it to a very high number).   This is so in the case of multiple servers, all files can all be collected in parallel.  For actually processing the files, see the next section.
+It is recommended that you remove the [Max Jobs Limit](https://docs.xyops.io/limits/max-jobs-limit) from your event (or set it to a very high number).   This is so in the case of multiple servers, all files can all be collected in parallel.  For actually processing the files, see the next section.
 
 ### Concurrency
 
 For handling concurrency, the recommendation is to "chain" the file collection job into another one, which then performs the actual processing.  The reason is that you want the file "pickup" job to be quick and parallel, so it can complete quickly and clear the alert (to get ready for new files).
 
-You can easily have the pickup job launch another one by attaching a [Run Event](https://docs.xyops.io/actions/run-event) action with the "On Success" condition.  The files will be passed along automatically, and the new job will receive them as inputs.  The new job can have [Max Concurrent Jobs](https://docs.xyops.io/limits/max-concurrent-jobs) and/or [Max Queue](https://docs.xyops.io/limits/max-queue-limit) limits to control concurrency and queuing.
+You can easily have the pickup job launch another one by attaching a [Run Event](https://docs.xyops.io/actions/run-event) action with the "On Success" condition.  The files will be passed along automatically, and the new job will receive them as inputs.  The new job can use a [Max Jobs Limit](https://docs.xyops.io/limits/max-jobs-limit) and/or [Max Queue Limit](https://docs.xyops.io/limits/max-queue-limit) to control concurrency and queuing.
 
 The secondary job can also be a [Workflow](https://docs.xyops.io/workflows), where you can use something like the [Split Controller](https://docs.xyops.io/workflows/split-controller) to split the files up and run separate sub-jobs for processing each file.  In the workflow editor, if you wire your manual launcher node directly into your split controller, the input files will be passed to it.
 
@@ -138,7 +138,7 @@ echo '{ "xy":1, "files":[{ "path": "/opt/pickup/*", "delete": true }] }'
 
 We're telling xyOps to attach *all* the files in the pickup directory to the job, and delete them upon completion.  The `/opt/pickup/*` is a [glob](https://en.wikipedia.org/wiki/Glob_%28programming%29), which xyOps detects and expands to individual files at runtime.  See [Output Files](https://docs.xyops.io/plugins/output-files) for more details on this.
 
-It is recommended that you omit a [Max Concurrent Jobs](https://docs.xyops.io/limits/max-concurrent-jobs) limit from your event node (or set it to a very high number).   This is so in the case of multiple servers, all files can all be collected in parallel.
+It is recommended that you omit a [Max Jobs Limit](https://docs.xyops.io/limits/max-jobs-limit) from your event node (or set it to a very high number).   This is so in the case of multiple servers, all files can all be collected in parallel.
 
 ### Decision Controller
 
@@ -169,7 +169,7 @@ The files collected from the previous job will be passed into the new job as inp
 
 ### Concurrency
 
-For handling concurrency on the file processing, all you need to do is attach [Max Concurrent Jobs](https://docs.xyops.io/limits/max-concurrent-jobs) and/or [Max Queue](https://docs.xyops.io/limits/max-queue-limit) limits onto the event.
+For handling concurrency on the file processing, all you need to do is attach a [Max Jobs Limit](https://docs.xyops.io/limits/max-jobs-limit) and/or [Max Queue Limit](https://docs.xyops.io/limits/max-queue-limit) to the event.
 
 This should be done outside of the workflow, i.e. on the event itself.
 
