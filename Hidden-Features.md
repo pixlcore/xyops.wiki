@@ -61,6 +61,16 @@ This shortcut appears anywhere xyOps renders the live job state, including Job D
 
 You can also hold <kbd>Alt</kbd> while clicking the delay label to accept the confirmation immediately.
 
+## Add a Custom Icon to a Running Job
+
+A Plugin can give its running job a custom icon by printing an `icon` message to STDOUT:
+
+```json
+{ "xy": 1, "icon": "database-alert" }
+```
+
+xyOps displays the icon with the job in search results and on the Job Details page.  The value must be a valid [Material Design Icons Icon ID](https://pictogrammers.com/library/mdi/).
+
 ## Add Job Tags by Title from a Running Job
 
 Normally, tags in a Plugin's STDOUT push message are specified using their internal IDs.  When your running job needs to choose tags dynamically, you can specify each tag by its title instead:
