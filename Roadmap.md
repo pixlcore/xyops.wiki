@@ -16,7 +16,7 @@ Released February 15, 2026.
 
 - **Full remote CLI for xyOps**
 	- API-driven CLI for remote operations (e.g. `xy events list`, `xy events run e12345`, `xy events run e12345 --follow`).
-	- Secure auth model using scoped API keys and session profiles.
+	- Secure auth model using scoped API keys.
 - ✅ **Create Web Hook From Template** (Released in [v1.0.53](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1053))
 	- One-click templates for Slack, Discord, Pushover, ntfy, and generic bearer-token APIs.
 	- Guided setup with required headers/body defaults and secret placeholders.
@@ -27,9 +27,9 @@ Released February 15, 2026.
 	- Display out-of-date conductor and satellite versions in product UI.
 	- Optional daily notification digest for available updates.
 	- Opt-in only!
-- **Password-protected magic links**
-	- Add optional password gating for magic-trigger API endpoints and form pages.
-	- Preserve current token-based flow while supporting stronger external sharing controls.
+- ✅ **JavaScript SDK for the xyOps API with type safety** (Released: [@pixlcore/xyops-sdk](https://github.com/pixlcore/xyops-sdk))
+	- Strongly typed request and response models across all public endpoints.
+	- Modern developer ergonomics for Node.js automation and integrations.
 
 ## v1.2
 
@@ -58,9 +58,9 @@ Released February 15, 2026.
 - **Workflow job waterfall timeline**
 	- Add a graphical timeline to workflow job details using sub-job `completed` and `elapsed` data.
 	- Improve bottleneck analysis for fan-out/fan-in workflows.
-- **JavaScript SDK for the xyOps API with type safety**
-	- Strongly typed request and response models across all public endpoints.
-	- Modern developer ergonomics for Node.js automation and integrations.
+- **Password-protected magic links**
+	- Add optional password gating for magic-trigger API endpoints and form pages.
+	- Preserve current token-based flow while supporting stronger external sharing controls.
 - **Select jobs for performing bulk actions**
 	- Have checkboxes next to each job on the search results page.
 	- Users can select multiple jobs to run bulk actions on (export, delete).
