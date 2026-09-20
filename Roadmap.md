@@ -1,6 +1,6 @@
 # xyOps Product Roadmap
 
-_Last updated: June 27, 2026_
+_Last updated: September 20, 2026_
 
 This roadmap is focused on major product capabilities.  See [GitHub Issues](https://github.com/pixlcore/xyops/issues) for individual feature requests.
 
@@ -14,13 +14,15 @@ Released February 15, 2026.
 
 ## v1.1
 
-- **Full remote CLI for xyOps**
+Released September 20, 2026.
+
+- ✅ **Full remote CLI for xyOps**
 	- API-driven CLI for remote operations (e.g. `xy events list`, `xy events run e12345`, `xy events run e12345 --follow`).
 	- Secure auth model using scoped API keys.
 - ✅ **Create Web Hook From Template** (Released in [v1.0.53](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1053))
 	- One-click templates for Slack, Discord, Pushover, ntfy, and generic bearer-token APIs.
 	- Guided setup with required headers/body defaults and secret placeholders.
-- **Remote filesystem sync with Git integration**
+- ✅ **Remote filesystem sync with Git integration**
 	- Sync xyOps entities to and from filesystem formats suitable for Git workflows.
 	- Add safe push/pull modes plus optional entity locking to reduce configuration drift.
 - ✅ **Optional version checking and update notifications** (Released in [v1.0.61](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v1061) and [Auto Upgrade](https://marketplace.xyops.io/#Marketplace?id=pixlcore%2Fxyplug-upgrade) marketplace plugin)
