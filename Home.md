@@ -11,6 +11,7 @@ Welcome to the xyOps wiki!
 Here are some extra recipes that didn't fit into our [main recipe book](https://docs.xyops.io/recipes):
 
 - [Remote File Processor](Remote-File-Processor): How to use xyOps to setup an automatic remote file processor.
+- [S3 File Processor](S3-File-Processor): How to quietly poll an S3 bucket and automatically pick up and process files using the S3 Transfer Plugin.
 - [Managing Background Services](Managing-Background-Services): How to start, stop, monitor, and recover long-running services on your servers.
 - [Customize UID Per Event](Customize-UID-Per-Event): How administrators can run different events under different user and group accounts with one Event Plugin.
 - [Intake Form Future Schedule](Intake-Form-Future-Schedule): How to let a non-technical manager submit a request today that will run later on a specific date and time.
