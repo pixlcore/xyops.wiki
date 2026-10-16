@@ -26,6 +26,10 @@ Here are some extra recipes that didn't fit into our [main recipe book](https://
 - [Global Daily Blackout](Global-Daily-Blackout): How to prevent jobs from launching during a scheduled daily maintenance window.
 - [Update Live Workflows](Update-Live-Workflow): How to dynamically change active running workflows from jobs inside the workflow.
 
+### Upgrade Guides
+
+- [Workflow Bubbling Migration Guide](Workflow-Bubbling-Migration-Guide): Learn about the workflow bubbling modes and options introduced in xyOps v1.1.8, how existing workflows are preserved, and how to opt in to the new behavior.
+
 ### Misc
 
 - [Accessibility Options](Accessibility): Describes all the accessibility features in xyOps.
