@@ -69,7 +69,7 @@ Released September 20, 2026.
 - **Alert control improvements**
 	- Add per-job alert suppression/override and operator snooze controls.
 	- Allow alert-triggered remediation jobs to target the specific server that fired the alert.
-- **Upgrade to Node.js v24**
+- ✅ **Upgrade to Node.js v24** (Released in [xyOps v1.1.0](https://github.com/pixlcore/xyops/blob/main/CHANGELOG.md#version-v110) and [xySat v1.1.0](https://github.com/pixlcore/xysat/blob/main/CHANGELOG.md#version-v110))
 	- Upgrade the main xyOps and xySat Docker containers to Node v24 LTS.
 	- Ensure everything works perfectly.
 
