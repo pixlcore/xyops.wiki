@@ -49,8 +49,8 @@ Released September 20, 2026.
 	- Built-in request/response workbench for authenticated API calls.
 	- Pre-populate requests from edit dialogs and admin tools.
 	- Include API examples and direct links into endpoint docs.
-- **Support multiple tables in job output**
-	- See [Issue #179](https://github.com/pixlcore/xyops/issues/179).
+- **MCP Server**
+	- So AI agents can talk natively to xyOps.
 
 ## v1.3
 
