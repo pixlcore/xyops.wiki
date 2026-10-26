@@ -49,7 +49,7 @@ Released September 20, 2026.
 	- Built-in request/response workbench for authenticated API calls.
 	- Pre-populate requests from edit dialogs and admin tools.
 	- Include API examples and direct links into endpoint docs.
-- **MCP Server**
+- ✅ **MCP Server** (Released in [xyCLI v1.2.0](https://github.com/pixlcore/xycli/blob/main/docs/mcp.md))
 	- So AI agents can talk natively to xyOps.
 
 ## v1.3
