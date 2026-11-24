@@ -4,7 +4,6 @@ Welcome to the xyOps wiki!
 
 - [Roadmap](Roadmap): See all the upcoming features in future releases!
 - [Hidden Features](Hidden-Features): Discover shortcuts and quality-of-life features that are easy to miss.
-- [Job Rate Limits](Rate-Limits): Learn how fixed-window rate limits interact with concurrency, queues, workflows, shared capacity keys, and conductor recovery.
 
 ### Extra Recipes
 
@@ -26,11 +25,13 @@ Here are some extra recipes that didn't fit into our [main recipe book](https://
 - [Global Daily Blackout](Global-Daily-Blackout): How to prevent jobs from launching during a scheduled daily maintenance window.
 - [Update Live Workflows](Update-Live-Workflow): How to dynamically change active running workflows from jobs inside the workflow.
 
-### Upgrade Guides
+### Guides
 
+- [AWS Setup Guide](AWS-Setup-Guide) walks through setting up a xyOps cluster in the AWS Management Console, from creating the network to running a job and testing failover.
 - [Workflow Bubbling Migration Guide](Workflow-Bubbling-Migration-Guide): Learn about the workflow bubbling modes and options introduced in xyOps v1.1.8, how existing workflows are preserved, and how to opt in to the new behavior.
 
 ### Misc
 
+- [Job Rate Limits](Rate-Limits): Learn how fixed-window rate limits interact with concurrency, queues, workflows, shared capacity keys, and conductor recovery.
 - [Accessibility Options](Accessibility): Describes all the accessibility features in xyOps.
 - [Low Bandwidth Networks](Low-Bandwidth-Networks): How to configure xyOps and xySat for slow public internet links.
