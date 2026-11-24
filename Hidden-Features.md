@@ -12,6 +12,7 @@ Holding <kbd>Alt</kbd> while you click unlocks several shortcuts throughout xyOp
 - **Toggle protected enable/disable checkboxes.**  When accidental-click protection is enabled by your administrator ([`client.alt_to_toggle`](https://docs.xyops.io/#Docs/config/client-alt_to_toggle)), hold <kbd>Alt</kbd> while toggling Events, Alerts, Plugins, Web Hooks, Roles, Buckets, or Channels.
 - **Zoom out on a graph.**  Clicking a zoomable graph zooms in around the point under the pointer.  Alt-click the graph to zoom out instead.
 - **Copy graph data as JSON.**  Hover over a graph to reveal its tools.  Hold <kbd>Alt</kbd> while clicking **Copy Image Link** to copy the graph's raw JSON data instead of uploading and copying an image link.
+- **Dismiss all toasts of the same type.**  Hold <kbd>Alt</kbd> and click an error toast, for example, to dismiss all current error toasts at once.  This works whether the notifications are stacked or shown individually.  A regular click on a stack expands it.
 
 Other Alt shortcuts for editing Events and Workflows are covered in the sections below.
 
@@ -52,6 +53,14 @@ If the editor is not locked to a particular format, xyOps examines the file cont
 
 > [!WARNING]
 > Dropping a file replaces everything currently in the editor.  Copy any unsaved work you want to keep before loading the file.
+
+## Drop Files into a Server Terminal
+
+Drag one or more files from your computer into an open xyOps server terminal.  The **Upload Files to Server** dialog opens with your files selected.  This requires xyOps 1.1.17 or later and xySat 1.1.12 or later on the target server.
+
+1. Review **Target Directory**.  xyOps fills in the terminal's current directory when available.  You can enter a different full path or leave the field blank to use the server's temporary directory.
+2. On Linux and macOS servers, you can set the files' owner and group with **Save as User** and **Save as Group**.  Both fields accept names or numeric IDs.
+3. Click **Transfer Now**.  You can keep using the terminal while the files transfer in the background.
 
 ## Skip a Job's Start or Retry Delay
 
